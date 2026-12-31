@@ -1,0 +1,39 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;        /* stops the whole page from scrolling */
+  background: var(--bg);
+}
+
+
+:root {
+  --sidebar: #f4f4f4;
+  --bg: #ffffff;
+  --surface: #f4f4f4;
+  --text: #1a1a1a;
+  --muted: #6b6b6b;
+  --border: #dddddd;
+  --hover: #ebebeb;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --sidebar: #171717;
+  --bg: #212121;
+  --surface: #2f2f2f;
+  --text: #ececec;
+  --muted: #a0a0a0;
+  --border: #444444;
+  --hover: #3a3a3a;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}

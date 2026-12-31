@@ -1,0 +1,138 @@
+.sidebar {
+  width: 320px;
+  height: 100vh;
+  background-color: var(--sidebar);
+  color: var(--muted);
+  padding: 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* top row of the sidebar */
+.sidebar-top {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px;
+  border: 0.5px solid var(--border);
+  border-radius: 8px;
+}
+
+/* both buttons: logo button and new-chat button */
+.sidebar-top button {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--muted);
+  border: none;
+  border-radius: 8px;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.sidebar-top button:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+/* logo image */
+.sidebar-top .logo {
+  width: 28px;
+  height: 28px;
+  display: block;
+  border-radius: 50%;
+}
+
+/* history: only this area scrolls */
+.history {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 10px 0;
+  padding-right: 10px;       /* gap between items and scrollbar */
+  scrollbar-gutter: stable;  /* always reserves room for the scrollbar */
+}
+
+.history ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.history li {
+  position: relative;              /* keeps the icon inside this item */
+  list-style: none;
+  padding: 8px 40px 8px 8px;  
+  border-radius: 8px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  
+}
+
+.history li:hover {
+  background: rgba(180, 180, 180, 0.1);
+}
+
+/* dark scrollbar */
+.history::-webkit-scrollbar {
+  width: 6px;
+}
+.history::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+/* footer */
+.sidebar-footer {
+  flex-shrink: 0;
+  padding: 12px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+  border-top: 0.5px solid var(--border);
+}
+
+.heart {
+  color: #ef4444;
+}
+
+.history li .fa-trash {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);     /* centers it vertically */
+  opacity: 0;
+  cursor: pointer;
+}
+
+.history li:hover .fa-trash {
+  opacity: 1;
+  color: var(--text);
+}
+
+.history li .fa-trash:hover {
+  color: #ef4444;                  /* red when you're on the icon */
+}
+
+
+.highlighted {
+  background-color: rgba(180, 180, 180, 0.2);
+  border-radius: 8px;
+}
+
+.history li {
+  color: var(--text);
+}

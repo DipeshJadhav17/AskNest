@@ -1,0 +1,13 @@
+.auth { height: 100%; overflow-y: auto; display: flex; padding: 24px; font-family: system-ui, sans-serif; }
+.auth-box { width: 100%; max-width: 360px; margin: auto; display: flex; flex-direction: column; gap: 14px; }
+.auth-box img { width: 48px; align-self: center; }
+.auth-box h1 { margin: 0; text-align: center; font-size: 26px; }
+.auth-box label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.auth-box input { padding: 12px 14px; font-size: 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+.auth-box p { margin: 0; font-size: 14px; text-align: center; }
+.auth-box button { border: none; background: none; color: var(--muted); cursor: pointer; }
+.auth-box .auth-submit { padding: 12px; border-radius: 999px; font-size: 16px; color: #fff; background: #4f46e5; }
+
+.guest-popup { position: fixed; inset: 0; z-index: 200; display: flex; padding: 16px; background: rgba(0, 0, 0, 0.6); }
+.guest-card { margin: auto; width: 100%; max-width: 420px; max-height: 100%; overflow-y: auto; border-radius: 16px; background: var(--bg); text-align: center; }
+.guest-card .auth { height: auto; overflow: visible; text-align: left; }
