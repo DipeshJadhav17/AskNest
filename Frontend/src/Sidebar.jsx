@@ -16,7 +16,7 @@ function Sidebar() {
   } = useContext(MyContext);
   const getAllThreads = async () => {
     try {
-      const response = await fetch("http://localhost:3000/api/thread", {
+      const response = await fetch("/api/thread", {
         credentials: "include",
       });
       const res = await response.json();
@@ -45,10 +45,9 @@ function Sidebar() {
   const changeThread = async (newThreadId) => {
     setcurrThreadId(newThreadId);
     try {
-      const response = await fetch(
-        `http://localhost:3000/api/thread/${newThreadId}`,
-        { credentials: "include" },
-      );
+      const response = await fetch(`/api/thread/${newThreadId}`, {
+        credentials: "include",
+      });
       const res = await response.json();
       // const threadData = res[0];
       setPreviousChat(res);
@@ -62,10 +61,10 @@ function Sidebar() {
 
   const deleteThread = async (threadId) => {
     try {
-      const response = await fetch(
-        `http://localhost:3000/api/thread/${threadId}`,
-        { method: "DELETE", credentials: "include" },
-      );
+      const response = await fetch(`/api/thread/${threadId}`, {
+        method: "DELETE",
+        credentials: "include",
+      });
       if (response.ok) {
         // Remove the deleted thread from the state
         setAllThreads((prevThreads) =>

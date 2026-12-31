@@ -26,7 +26,7 @@ function ChatWindow() {
 
     try {
       setLoading(true);
-      const response = await fetch("http://localhost:3000/api/chat", {
+      const response = await fetch("/api/chat", {
         method: "POST",
         credentials: "include",
         headers: { "Content-Type": "application/json" },

@@ -1,5 +1,5 @@
 export async function api(path, body, method = body ? "POST" : "GET") {
-  const res = await fetch(`http://localhost:3000/api${path}`, {
+  const res = await fetch(`/api${path}`, {
     method,
     credentials: "include", // sends the login cookie
     headers: { "Content-Type": "application/json" },
