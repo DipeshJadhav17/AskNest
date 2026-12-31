@@ -61,7 +61,7 @@ router.post("/login", limit, safe(async (req, res) => {
 router.post("/guest", limit, safe(async (req, res) => {
   let guest = readGuest(req); // reuse it, so the 15 minutes don't restart
   if (!guest) {
-    guest = { id: String(new mongoose.Types.ObjectId()), guest: true, until: Date.now() + 15 * 60 * 1000 };
+    guest = { id: String(new mongoose.Types.ObjectId()), guest: true, until: Date.now() + 60 * 60 * 1000 };
     const token = jwt.sign(guest, process.env.JWT_SECRET, { expiresIn: "24h" });
     res.cookie("token", token, { ...cookie, maxAge: 24 * 60 * 60 * 1000 });
   }
