@@ -13,7 +13,7 @@ function Workspace() {
   const [currThreadId, setcurrThreadId] = useState(uuid);
   const [previousChat, setPreviousChat] = useState([]);
   const [newChat, setNewChat] = useState(true);
-  const[allThreads, setAllThreads] = useState([]);
+  const [allThreads, setAllThreads] = useState([]);
   const providerValue = {
     prompt,
     setPrompt,
@@ -57,9 +57,14 @@ function App() {
     <>
       <Workspace key={user.id} />
       {user.guest && timeUp && (
-        <div className="guest-popup" role="dialog" aria-modal="true" aria-label="Sign in to continue">
+        <div
+          className="guest-popup"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Sign in to continue"
+        >
           <div className="guest-card">
-            <p>Your 15 minutes are over. Sign in to keep chatting.</p>
+            <p>Your time is over. Sign in to keep chatting.</p>
             <AuthPage />
           </div>
         </div>
