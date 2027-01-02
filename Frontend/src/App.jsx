@@ -6,6 +6,7 @@ import "./App.css";
 import AuthPage from "./AuthPage";
 import { useAuth } from "./AuthContext";
 import { v1 as uuid } from "uuid";
+import MobileMenu from "./MobileMenu";
 
 function Workspace() {
   const [prompt, setPrompt] = useState("");
@@ -56,6 +57,7 @@ function App() {
   return (
     <>
       <Workspace key={user.id} />
+      <MobileMenu />
       {user.guest && timeUp && (
         <div
           className="guest-popup"
